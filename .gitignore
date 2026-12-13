@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# Logs
+npm-debug.log*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Personal learning notes (not part of the project)
+LEARNING.md
