@@ -3,8 +3,8 @@
 **A flag frenzy for your memory.**
 
 flagnesia is a memory game played with the flags of the world. Click every flag exactly once.
-After each click the board shuffles, so you have to remember *which* flags you picked, not
-*where* they were. Click a flag you already picked and your run is over.
+After each click the board shuffles, so you have to remember _which_ flags you picked, not
+_where_ they were. Click a flag you already picked and your run is over.
 
 > **Status:** in progress. The repo is set up; the game engine is next.
 
