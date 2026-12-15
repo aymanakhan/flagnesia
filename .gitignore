@@ -18,6 +18,10 @@ coverage/
 
 # Logs
 npm-debug.log*
+*.log
+
+# Local-only settings
+*.local
 
 # Editors and OS
 .vscode/
