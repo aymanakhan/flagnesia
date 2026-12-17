@@ -32,3 +32,31 @@ export function startGame(
 export function score(state: GameState): number {
   return state.picked.size;
 }
+
+/**
+ * Applies one click and returns the new state; the old state is left as it was.
+ * - A flag clicked before ends the run (lost).
+ * - A new flag scores a point. If it was the last one, the run is won;
+ *   otherwise the board is shuffled.
+ * Clicks after the run is over, or on a code not on the board, change nothing.
+ */
+export function pickFlag(
+  state: GameState,
+  code: string,
+  random: () => number = Math.random,
+): GameState {
+  if (state.status !== "playing") return state;
+  if (!state.board.some((flag) => flag.code === code)) return state;
+
+  if (state.picked.has(code)) {
+    return { ...state, status: "lost" };
+  }
+
+  const picked = new Set(state.picked).add(code);
+  const best = Math.max(state.best, picked.size);
+
+  if (picked.size === state.board.length) {
+    return { ...state, picked, best, status: "won" };
+  }
+  return { ...state, picked, best, board: shuffle(state.board, random) };
+}
