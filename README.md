@@ -6,7 +6,7 @@ flagnesia is a memory game played with the flags of the world. Click every flag 
 After each click the board shuffles, so you have to remember _which_ flags you picked, not
 _where_ they were. Click a flag you already picked and your run is over.
 
-> **Status:** in progress. The fair shuffle is built and tested; the game rules are next.
+> **Status:** in progress. The shuffle and the game rules are built and tested; loading the flags is next.
 
 ## How to play
 
@@ -18,7 +18,7 @@ _where_ they were. Click a flag you already picked and your run is over.
 ## Planned features
 
 - [x] A fair shuffle (Fisher–Yates), tested to show every order is equally likely
-- [ ] Game rules as small, pure TypeScript functions with unit tests
+- [x] Game rules as small, pure TypeScript functions with unit tests
 - [ ] Flags and country names from [flagcdn](https://flagcdn.com), a free API with no key
 - [ ] Difficulty levels and a best score saved per level
 - [ ] Keyboard-friendly, works on phones
@@ -35,6 +35,16 @@ others. In Chrome, it leaves three items in their original order about 37% of th
 flagnesia uses the [Fisher–Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle)
 instead ([`src/lib/shuffle.ts`](src/lib/shuffle.ts)). It makes one pass over the array, and a test
 shuffles three items 60,000 times to check that all six orders come up equally often.
+
+## How the game logic works
+
+The rules live in [`src/lib/game.ts`](src/lib/game.ts), with no React in them. The whole game is one
+`GameState` value: the board's order, the set of flags clicked so far, the best score and whether
+the run is playing, won or lost. `pickFlag(state, code)` takes a state and a click and returns a
+new state, without changing the old one. The score isn't stored; it's the number of flags clicked.
+
+Because the rules are plain functions, they're tested without drawing anything, and the screen only
+has to show whatever state it's given.
 
 ## Tech stack
 
@@ -63,6 +73,8 @@ src/
   App.tsx               the page (a placeholder for now)
   lib/shuffle.ts        Fisher–Yates shuffle
   lib/shuffle.test.ts   its tests
+  lib/game.ts           the game rules: startGame, pickFlag, score
+  lib/game.test.ts      their tests
 ```
 
 ## Screenshots
