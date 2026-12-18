@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { CODES_URL, loadCountries, toCountries } from "./flags";
+import type { Flag } from "./game";
+import { CODES_URL, flagUrl, loadCountries, pickFlags, toCountries } from "./flags";
 
 /** A small sample shaped like flagcdn's codes.json. */
 const SAMPLE = {
@@ -52,5 +53,37 @@ describe("loadCountries", () => {
       throw new TypeError("Failed to fetch");
     });
     await expect(loadCountries(offline)).rejects.toThrow("Failed to fetch");
+  });
+});
+
+describe("pickFlags", () => {
+  const FLAGS: Flag[] = ["fr", "jp", "br", "ca", "in"].map((code) => ({ code, name: code }));
+
+  it("picks the number of flags asked for, all different, all from the list", () => {
+    const picked = pickFlags(FLAGS, 3);
+    expect(picked).toHaveLength(3);
+    expect(new Set(picked).size).toBe(3);
+    for (const flag of picked) expect(FLAGS).toContain(flag);
+  });
+
+  it("can pick every flag", () => {
+    expect(pickFlags(FLAGS, 5)).toHaveLength(5);
+  });
+
+  it("picks the first flags of the shuffled list", () => {
+    // 0.99 always keeps the order, so the first 2 flags come back
+    const picked = pickFlags(FLAGS, 2, () => 0.99);
+    expect(picked.map((flag) => flag.code)).toEqual(["fr", "jp"]);
+  });
+
+  it("throws when asked for more flags than there are", () => {
+    expect(() => pickFlags(FLAGS, 6)).toThrow(RangeError);
+  });
+});
+
+describe("flagUrl", () => {
+  it("builds the flagcdn picture address, 320 pixels wide by default", () => {
+    expect(flagUrl("jp")).toBe("https://flagcdn.com/w320/jp.png");
+    expect(flagUrl("br", 640)).toBe("https://flagcdn.com/w640/br.png");
   });
 });
