@@ -6,7 +6,8 @@ flagnesia is a memory game played with the flags of the world. Click every flag 
 After each click the board shuffles, so you have to remember _which_ flags you picked, not
 _where_ they were. Click a flag you already picked and your run is over.
 
-> **Status:** in progress. The shuffle and the game rules are built and tested; loading the flags is next.
+> **Status:** in progress. The shuffle, the game rules and the flag loader are built and tested; the
+> game screen is next.
 
 ## How to play
 
@@ -19,7 +20,7 @@ _where_ they were. Click a flag you already picked and your run is over.
 
 - [x] A fair shuffle (Fisher–Yates), tested to show every order is equally likely
 - [x] Game rules as small, pure TypeScript functions with unit tests
-- [ ] Flags and country names from [flagcdn](https://flagcdn.com), a free API with no key
+- [x] Flags and country names from [flagcdn](https://flagcdn.com), a free API with no key
 - [ ] Difficulty levels and a best score saved per level
 - [ ] Keyboard-friendly, works on phones
 - [ ] Deployed on Vercel's free plan, with tests run on every push
@@ -45,6 +46,15 @@ new state, without changing the old one. The score isn't stored; it's the number
 
 Because the rules are plain functions, they're tested without drawing anything, and the screen only
 has to show whatever state it's given.
+
+## Where the flags come from
+
+[`src/lib/flags.ts`](src/lib/flags.ts) downloads flagcdn's list of codes and names
+(`https://flagcdn.com/en/codes.json`) and keeps the 246 that work as game cards. It skips US states
+and UK nations (`us-ca`, `gb-eng`), the EU and the UN, and four territories whose flag is the exact
+same image as another country's (for example, Bouvet Island uses Norway's flag). Two identical cards
+would make a memory game unfair. Each game then picks a random set of flags, and every picture comes
+from `https://flagcdn.com/w320/<code>.png`.
 
 ## Tech stack
 
@@ -75,6 +85,8 @@ src/
   lib/shuffle.test.ts   its tests
   lib/game.ts           the game rules: startGame, pickFlag, score
   lib/game.test.ts      their tests
+  lib/flags.ts          loads countries from flagcdn, picks flags, builds image links
+  lib/flags.test.ts     its tests, with a fake fetch
 ```
 
 ## Screenshots
