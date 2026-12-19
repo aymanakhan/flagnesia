@@ -2,6 +2,8 @@
   color-scheme: light dark;
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
+  --line: #8884;
+  --accent: #d62839;
 }
 
 body {
@@ -11,5 +13,89 @@ body {
 main {
   max-width: 960px;
   margin: 0 auto;
-  padding: 32px 16px;
+  padding: 24px 16px 48px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.tagline {
+  margin: 0 0 16px;
+  opacity: 0.75;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bar p {
+  margin: 0;
+}
+
+.status {
+  min-height: 1.5em;
+}
+
+.status.won {
+  color: #2a9d8f;
+  font-weight: 600;
+}
+
+.status.lost {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+}
+
+.card:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.card:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.error .detail {
+  font-size: 0.875rem;
+  opacity: 0.75;
 }
