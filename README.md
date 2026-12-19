@@ -6,8 +6,8 @@ flagnesia is a memory game played with the flags of the world. Click every flag 
 After each click the board shuffles, so you have to remember _which_ flags you picked, not
 _where_ they were. Click a flag you already picked and your run is over.
 
-> **Status:** in progress. The shuffle, the game rules and the flag loader are built and tested; the
-> game screen is next.
+> **Status:** in progress. The game is playable with 12 flags; difficulty levels and saved best
+> scores are next.
 
 ## How to play
 
@@ -21,6 +21,7 @@ _where_ they were. Click a flag you already picked and your run is over.
 - [x] A fair shuffle (Fisher–Yates), tested to show every order is equally likely
 - [x] Game rules as small, pure TypeScript functions with unit tests
 - [x] Flags and country names from [flagcdn](https://flagcdn.com), a free API with no key
+- [x] A playable board in React, with each country's name under its flag
 - [ ] Difficulty levels and a best score saved per level
 - [ ] Keyboard-friendly, works on phones
 - [ ] Deployed on Vercel's free plan, with tests run on every push
@@ -54,7 +55,17 @@ has to show whatever state it's given.
 and UK nations (`us-ca`, `gb-eng`), the EU and the UN, and four territories whose flag is the exact
 same image as another country's (for example, Bouvet Island uses Norway's flag). Two identical cards
 would make a memory game unfair. Each game then picks a random set of flags, and every picture comes
-from `https://flagcdn.com/w320/<code>.png`.
+from flagcdn too (`https://flagcdn.com/w160/<code>.png`, or `w320` on sharper screens).
+
+## How the screen works
+
+[`src/App.tsx`](src/App.tsx) loads the countries once when the page opens and shows a loading
+message, or an error with a **Try again** button if the download fails.
+[`src/components/Game.tsx`](src/components/Game.tsx) keeps the game in React's `useReducer`. Every
+click becomes an action, and [`gameReducer`](src/lib/gameReducer.ts) passes it to the same tested
+`pickFlag` function, so the screen and the tests share one set of rules. Each flag is a real
+`<button>` labelled with the country's name. Names help with flags that look nearly the same, like
+Chad and Romania.
 
 ## Tech stack
 
@@ -80,13 +91,18 @@ npm run format     # format the code with Prettier
 ```
 src/
   main.tsx              starts React
-  App.tsx               the page (a placeholder for now)
+  App.tsx               the page: loads the countries, shows loading or error states
+  components/Game.tsx   one game: the reducer, score, status message, New game button
+  components/Board.tsx  the grid of flags
+  components/FlagCard.tsx  one flag as a button with the country name
   lib/shuffle.ts        Fisher–Yates shuffle
   lib/shuffle.test.ts   its tests
   lib/game.ts           the game rules: startGame, pickFlag, score
   lib/game.test.ts      their tests
   lib/flags.ts          loads countries from flagcdn, picks flags, builds image links
   lib/flags.test.ts     its tests, with a fake fetch
+  lib/gameReducer.ts    turns player actions (pick, new game) into new game states
+  lib/gameReducer.test.ts  its tests
 ```
 
 ## Screenshots
